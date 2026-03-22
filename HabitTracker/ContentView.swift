@@ -8,17 +8,18 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @EnvironmentObject var authViewModel: AuthViewModel
 
-#Preview {
-    ContentView()
+    var body: some View {
+        Group {
+            if authViewModel.isAuthenticated {
+                MainTabView()
+            } else if authViewModel.hasSeenOnboarding {
+                SignInView()
+            } else {
+                OnboardingView()
+            }
+        }
+        .animation(.easeInOut, value: authViewModel.isAuthenticated)
+    }
 }
